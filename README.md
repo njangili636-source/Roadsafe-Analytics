@@ -272,7 +272,7 @@ The following screenshots demonstrate the project interface and its analytical f
 
 ### 9.5 Extended Accident Analysis – Five Additional Charts
 
-![Extended Accident Analysis](screenshots/More_Analysis_Visualizations.webp)
+![More Analysis](screenshots/More-Analysis.webp)
 
 ---
 
