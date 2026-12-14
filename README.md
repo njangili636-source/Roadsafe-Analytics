@@ -270,7 +270,7 @@ The following screenshots demonstrate the project interface and its analytical f
 
 ![Road and Vehicle Analysis](screenshots/road-and-vehicle-analysis.webp)
 
-### 9.5 Extended Accident Analysis – Five Additional Charts
+### 9.5 Extended Accident Analysis –  Additional Charts
 
 ![More Analysis](screenshots/More-Analysis.webp)
 
