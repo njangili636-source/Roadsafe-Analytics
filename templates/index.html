@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoadSafe Analytics Dashboard</title>
+
+    <style>
+        /* ===============================
+   GLOBAL DESIGN
+================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #06142d;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* ===============================
+   SIDEBAR
+================================ */
+        
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: linear-gradient(180deg, #061b43, #07152f);
+            border-right: 1px solid #164b82;
+            padding: 25px 12px;
+            z-index: 100;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+        
+        .logo-icon {
+            font-size: 45px;
+            margin-bottom: 8px;
+        }
+        
+        .logo h2 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+        
+        .logo h2 span {
+            color: #22baff;
+        }
+        
+        .logo p {
+            color: #24baff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .nav-title {
+            font-size: 10px;
+            color: #6689b2;
+            letter-spacing: 2px;
+            margin: 0 12px 12px;
+        }
+        
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 12px;
+            margin-bottom: 9px;
+            text-decoration: none;
+            color: #b7cce5;
+            border-radius: 11px;
+            font-size: 13px;
+            transition: .3s;
+        }
+        
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: linear-gradient(90deg, #0875ff, #1254c8);
+            color: white;
+            box-shadow: 0 0 18px #0875ff88;
+        }
+        
+        .sidebar a span {
+            font-size: 19px;
+            width: 22px;
+            text-align: center;
+        }
+        
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 18px;
+            right: 12px;
+            color: #9ab6d9;
+            font-size: 12px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        /* ===============================
+   MAIN CONTENT
+================================ */
+        
+        .main {
+            margin-left: 200px;
+            padding: 20px;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at top right, #102e59 0%, transparent 45%), #06142d;
+        }
+        /* ===============================
+   HEADER
+================================ */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+        
+        .header h1 span {
+            color: #24baff;
+            font-style: italic;
+        }
+        
+        .header p {
+            color: #a5c0df;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+        
+        .status {
+            background: #06352f;
+            color: #49e9a7;
+            padding: 10px 17px;
+            border: 1px solid #168f76;
+            border-radius: 30px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        /* ===============================
+   HERO SECTION
+================================ */
+        
+        .hero {
+            min-height: 205px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 17px;
+            border: 1px solid #2670b2;
+            margin-bottom: 17px;
+            background: linear-gradient(90deg, rgba(5, 19, 43, 1) 0%, rgba(5, 28, 59, .96) 42%, rgba(5, 24, 48, .30) 100%), linear-gradient(120deg, #102e55, #07152d);
+            box-shadow: 0 8px 25px #0007;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 28px;
+            max-width: 58%;
+        }
+        
+        .hero h2 {
+            font-size: 35px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        
+        .hero h2 span {
+            color: #28baff;
+            font-style: italic;
+        }
+        
+        .hero p {
+            color: #c1d5e9;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 13px;
+            background: #123d66;
+            border: 1px solid #2478b8;
+            color: #51d3ff;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+        
+        .hero-scene {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 52%;
+            height: 100%;
+            opacity: .95;
+        }
+        
+        .hero-scene svg {
+            width: 100%;
+            height: 100%;
+        }
+        /* ===============================
+   SUMMARY CARDS
+================================ */
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 18px;
+        }
+        
+        .card {
+            min-height: 105px;
+            padding: 17px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #0b1e3b;
+            transition: .3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-icon {
+            font-size: 34px;
+        }
+        
+        .card-info p {
+            color: #d1e1f1;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .card-info h2 {
+            font-size: 31px;
+            font-weight: 800;
+        }
+        
+        .card.red {
+            border: 1px solid #ff334f;
+            box-shadow: 0 0 15px #ff334f44;
+            background: linear-gradient(120deg, #351327, #101a35);
+        }
+        
+        .card.blue {
+            border: 1px solid #168dff;
+            box-shadow: 0 0 15px #168dff44;
+            background: linear-gradient(120deg, #102b55, #101b38);
+        }
+        
+        .card.green {
+            border: 1px solid #12d987;
+            box-shadow: 0 0 15px #12d98744;
+            background: linear-gradient(120deg, #073d35, #101b35);
+        }
+        
+        .card.orange {
+            border: 1px solid #ffab27;
+            box-shadow: 0 0 15px #ffab2744;
+            background: linear-gradient(120deg, #49301a, #101b35);
+        }
+        
+        .red .card-info h2 {
+            color: #ff526a;
+        }
+        
+        .blue .card-info h2 {
+            color: #35baff;
+        }
+        
+        .green .card-info h2 {
+            color: #30e6a2;
+        }
+        
+        .orange .card-info h2 {
+            color: #ffbd53;
+        }
+        /* ===============================
+   DASHBOARD GRID
+================================ */
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+            margin-bottom: 17px;
+        }
+        
+        .panel {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #10284d, #081a36);
+            border: 1px solid #20538c;
+            border-radius: 16px;
+            padding: 17px;
+            box-shadow: 0 5px 18px #0005;
+        }
+        
+        .panel-title {
+            font-size: 17px;
+            font-weight: 750;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        
+        .panel-title span {
+            font-size: 21px;
+        }
+        
+        .panel p {
+            color: #b9cce1;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+        /* ABOUT PANEL */
+        
+        .about-panel {
+            min-height: 180px;
+            background: linear-gradient(90deg, #0a2142 0%, #0a2142ee 55%, #0a214280), radial-gradient(circle at right, #1478be, #071a37);
+        }
+        
+        .about-panel p {
+            max-width: 95%;
+        }
+        /* CHARTS */
+        
+        .chart-box {
+            background: #07172f;
+            border: 1px solid #214c7a;
+            border-radius: 12px;
+            padding: 12px;
+            overflow: hidden;
+            min-width: 0;
+        }
+        
+        .chart-box h3 {
+            font-size: 13px;
+            margin-bottom: 10px;
+            color: #e4f1ff;
+            text-align: center;
+        }
+        
+        .chart-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 7px;
+            background: #07182f;
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        /* ===============================
+   THREE COLUMN ANALYSIS
+================================ */
+        
+        .three-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+        /* ===============================
+   BOTTOM SECTION
+================================ */
+        
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 17px;
+            margin-bottom: 18px;
+        }
+        
+        .drive-banner {
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #2776b5;
+            border-radius: 17px;
+            background: radial-gradient(circle at 80% 50%, #144a8b, transparent 45%), linear-gradient(120deg, #0c1d50, #112d67);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        
+        .drive-text {
+            font-size: 29px;
+            font-weight: 800;
+            font-style: italic;
+            text-shadow: 0 0 15px #168dff;
+        }
+        
+        .drive-text span {
+            display: block;
+            color: #ffd43b;
+        }
+        
+        .drive-icon {
+            font-size: 65px;
+            filter: drop-shadow(0 0 15px #48baff);
+        }
+        /* ===============================
+   VIEW MORE BUTTON
+================================ */
+        
+        .view-more {
+            float: right;
+            background: #073b82;
+            color: white;
+            border: 1px solid #168dff;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 11px;
+            text-decoration: none;
+            transition: .3s;
+        }
+        
+        .view-more:hover {
+            background: #0875ff;
+            box-shadow: 0 0 15px #168dff;
+        }
+        /* ===============================
+   FOOTER
+================================ */
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #8daaca;
+            font-size: 12px;
+        }
+        /* ===============================
+   RESPONSIVE
+================================ */
+        
+        @media(max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .three-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width: 750px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            .sidebar-bottom {
+                display: none;
+            }
+            .logo {
+                margin-bottom: 15px;
+            }
+            .sidebar a {
+                display: inline-flex;
+                padding: 9px;
+                font-size: 11px;
+            }
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .dashboard-grid,
+            .bottom-grid,
+            .three-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-scene {
+                opacity: .2;
+                width: 100%;
+            }
+            .hero h2 {
+                font-size: 27px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+        
+        @media(max-width: 450px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            .card {
+                padding: 12px;
+                gap: 8px;
+            }
+            .card-icon {
+                font-size: 24px;
+            }
+            .card-info h2 {
+                font-size: 23px;
+            }
+            .chart-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* =================================
+   DATA RECORDS DESIGN
+================================= */
+        
+        .record-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+        
+        .record-filters input,
+        .record-filters select {
+            background: #07172f;
+            color: white;
+            border: 1px solid #28649c;
+            border-radius: 8px;
+            padding: 11px;
+            outline: none;
+            min-width: 140px;
+        }
+        
+        .record-filters input {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        .record-filters button,
+        .pagination button {
+            background: #0875ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 17px;
+            cursor: pointer;
+        }
+        
+        .record-filters button:hover,
+        .pagination button:hover {
+            background: #159dff;
+        }
+        
+        .record-count {
+            color: #48caff;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #24517d;
+            border-radius: 10px;
+        }
+        
+        .records-table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+            background: #091b35;
+        }
+        
+        .records-table th {
+            background: #103568;
+            color: #64caff;
+            padding: 13px 10px;
+            text-align: left;
+            font-size: 12px;
+        }
+        
+        .records-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #203d60;
+            color: #d4e5f7;
+            font-size: 12px;
+        }
+        
+        .records-table tr:hover {
+            background: #142f52;
+        }
+        
+        .severity-badge {
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .severity-low {
+            background: #123e77;
+            color: #58baff;
+        }
+        
+        .severity-medium {
+            background: #69451b;
+            color: #ffc15c;
+        }
+        
+        .severity-high {
+            background: #15563d;
+            color: #43e6a0;
+        }
+        
+        .severity-critical {
+            background: #702331;
+            color: #ff7186;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .pagination span {
+            color: #d5e8ff;
+            font-size: 13px;
+        }
+        /* =================================
+   ACCIDENT INSIGHTS DESIGN
+================================= */
+        
+        .insights-section {
+            margin-bottom: 18px;
+        }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 18px;
+        }
+        
+        .insight-card {
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #10284d, #081a36);
+            border: 1px solid #20538c;
+            box-shadow: 0 5px 18px #0005;
+            transition: .3s;
+            min-height: 125px;
+        }
+        
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 18px #168dff55;
+        }
+        
+        .insight-icon {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+        
+        .insight-card p {
+            color: #a9c5e3;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        .insight-card h2 {
+            color: #35baff;
+            font-size: 23px;
+            font-weight: 800;
+        }
+        
+        .insight-card small {
+            color: #8daaca;
+            font-size: 11px;
+        }
+        
+        @media(max-width: 1100px) {
+            .insights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width: 450px) {
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* =====================================
+   ROADSAFE - PROFESSIONAL LIGHT THEME
+===================================== */
+        
+        body {
+            background: #F2F5F3;
+            color: #263832;
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            background: linear-gradient(180deg, #183D35, #102B27);
+            border-right: 1px solid #315C50;
+        }
+        
+        .logo h2 {
+            color: #FFFFFF;
+        }
+        
+        .logo h2 span {
+            color: #65D6B2;
+        }
+        
+        .logo p {
+            color: #A8E6D0;
+        }
+        
+        .nav-title {
+            color: #A8C5B9;
+        }
+        
+        .sidebar a {
+            color: #D5E6DF;
+        }
+        
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: linear-gradient(90deg, #168C83, #20A58F);
+            color: white;
+            box-shadow: 0 4px 12px #0002;
+        }
+        
+        .sidebar-bottom {
+            color: #B7D3C8;
+        }
+        /* MAIN BACKGROUND */
+        
+        .main {
+            background: #F2F5F3;
+        }
+        /* HEADER */
+        
+        .header h1 {
+            color: #263832;
+        }
+        
+        .header h1 span {
+            color: #168C83;
+        }
+        
+        .header p {
+            color: #71817A;
+        }
+        
+        .status {
+            background: #E3F5EC;
+            color: #16845D;
+            border: 1px solid #A7DEC5;
+        }
+        /* HERO SECTION */
+        
+        .hero {
+            background: linear-gradient(110deg, #183D35, #276D5D);
+            border: 1px solid #347B69;
+            box-shadow: 0 6px 20px #183D3520;
+        }
+        
+        .hero h2 {
+            color: white;
+        }
+        
+        .hero h2 span {
+            color: #A8E6D0;
+        }
+        
+        .hero p {
+            color: #E0F0E9;
+        }
+        
+        .hero-tag {
+            background: #E0F4EB;
+            color: #176B52;
+            border: 1px solid #A8DCC5;
+        }
+        /* SUMMARY CARDS */
+        
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E0E9E3;
+            box-shadow: 0 4px 15px #2638320D;
+        }
+        
+        .card.red {
+            background: #FFF1EF;
+            border: 1px solid #F5C5BE;
+            box-shadow: none;
+        }
+        
+        .card.blue {
+            background: #EDF5FC;
+            border: 1px solid #C5DDF2;
+            box-shadow: none;
+        }
+        
+        .card.green {
+            background: #EAF7F1;
+            border: 1px solid #BCE4CF;
+            box-shadow: none;
+        }
+        
+        .card.orange {
+            background: #FFF5E8;
+            border: 1px solid #F2D7AD;
+            box-shadow: none;
+        }
+        
+        .card-info p {
+            color: #71817A;
+        }
+        
+        .red .card-info h2 {
+            color: #D94F4F;
+        }
+        
+        .blue .card-info h2 {
+            color: #2878B9;
+        }
+        
+        .green .card-info h2 {
+            color: #16845D;
+        }
+        
+        .orange .card-info h2 {
+            color: #C98224;
+        }
+        /* PANELS */
+        
+        .panel {
+            background: #FFFFFF;
+            border: 1px solid #E0E9E3;
+            box-shadow: 0 4px 15px #2638320D;
+        }
+        
+        .panel-title {
+            color: #263832;
+        }
+        
+        .panel p {
+            color: #71817A;
+        }
+        /* ABOUT PANEL */
+        
+        .about-panel {
+            background: linear-gradient(120deg, #FFFFFF, #EAF7F1);
+        }
+        /* CHART BOX */
+        
+        .chart-box {
+            background: #FAFCFB;
+            border: 1px solid #E1EAE5;
+        }
+        
+        .chart-box h3 {
+            color: #263832;
+        }
+        
+        .chart-box img {
+            background: #FFFFFF;
+        }
+        /* INSIGHTS */
+        
+        .insight-card {
+            background: #FFFFFF;
+            border: 1px solid #E0E9E3;
+            box-shadow: 0 4px 15px #2638320D;
+        }
+        
+        .insight-card:hover {
+            box-shadow: 0 5px 18px #168C8325;
+        }
+        
+        .insight-card p {
+            color: #71817A;
+        }
+        
+        .insight-card h2 {
+            color: #168C83;
+        }
+        
+        .insight-card small {
+            color: #82928B;
+        }
+        /* DRIVE SAFE BANNER */
+        
+        .drive-banner {
+            background: linear-gradient(120deg, #183D35, #347B69);
+            border: 1px solid #347B69;
+        }
+        
+        .drive-text {
+            color: #FFFFFF;
+            text-shadow: none;
+        }
+        
+        .drive-text span {
+            color: #A8E6D0;
+        }
+        /* VIEW MORE */
+        
+        .view-more {
+            background: #E5F4ED;
+            color: #16845D;
+            border: 1px solid #BCE4CF;
+        }
+        
+        .view-more:hover {
+            background: #168C83;
+            color: white;
+        }
+        /* DATA RECORDS */
+        
+        .record-filters input,
+        .record-filters select {
+            background: #FFFFFF;
+            color: #263832;
+            border: 1px solid #D5E1DA;
+        }
+        
+        .record-filters button,
+        .pagination button {
+            background: #168C83;
+            color: white;
+        }
+        
+        .record-filters button:hover,
+        .pagination button:hover {
+            background: #116D65;
+        }
+        
+        .record-count {
+            color: #168C83;
+        }
+        
+        .table-container {
+            border: 1px solid #DCE7E0;
+        }
+        
+        .records-table {
+            background: #FFFFFF;
+        }
+        
+        .records-table th {
+            background: #E5F4ED;
+            color: #176B52;
+        }
+        
+        .records-table td {
+            color: #42564C;
+            border-bottom: 1px solid #E5ECE7;
+        }
+        
+        .records-table tr:hover {
+            background: #F0F8F4;
+        }
+        
+        .pagination span {
+            color: #52665C;
+        }
+        /* FOOTER */
+        
+        footer {
+            color: #71817A;
+        }
+        /* =========================================
+   ROADSAFE ANALYTICS - MODERN CHARCOAL THEME
+   ========================================= */
+        
+         :root {
+            --bg-main: #111827;
+            --bg-sidebar: #0B1220;
+            --bg-card: #1F2937;
+            --bg-panel: #202B3C;
+            --bg-inner: #172234;
+            --purple: #8B5CF6;
+            --blue: #38BDF8;
+            --green: #34D399;
+            --orange: #FBBF24;
+            --red: #FB7185;
+            --text-main: #F9FAFB;
+            --text-light: #D1D5DB;
+            --text-muted: #9CA3AF;
+            --border: #374151;
+        }
+        /* PAGE BACKGROUND */
+        
+        body {
+            background: var(--bg-main) !important;
+            color: var(--text-main) !important;
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            background: var(--bg-sidebar) !important;
+            border-right: 1px solid #293548 !important;
+            box-shadow: 5px 0 25px #0004;
+        }
+        
+        .logo h2 span,
+        .logo p {
+            color: var(--blue) !important;
+        }
+        
+        .nav-title {
+            color: #8795AA !important;
+        }
+        
+        .sidebar a {
+            color: #CBD5E1 !important;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: linear-gradient(100deg, #7045D8, #4F46E5) !important;
+            color: white !important;
+            box-shadow: 0 5px 18px #8B5CF655 !important;
+            transform: translateX(3px);
+        }
+        
+        .sidebar-bottom {
+            color: #9CA3AF !important;
+        }
+        /* MAIN BACKGROUND */
+        
+        .main {
+            background: radial-gradient(circle at top right, #29334B 0%, transparent 38%), #111827 !important;
+        }
+        /* HEADER */
+        
+        .header h1 {
+            color: #F9FAFB !important;
+        }
+        
+        .header h1 span {
+            color: var(--blue) !important;
+        }
+        
+        .header p {
+            color: var(--text-muted) !important;
+        }
+        /* ONLINE STATUS */
+        
+        .status {
+            background: #12372F !important;
+            color: var(--green) !important;
+            border: 1px solid #26765D !important;
+        }
+        /* HERO SECTION */
+        
+        .hero {
+            background: linear-gradient(100deg, #202B3C 0%, #252B46 55%, #31264C 100%) !important;
+            border: 1px solid #6550A5 !important;
+            box-shadow: 0 10px 30px #0005 !important;
+        }
+        
+        .hero-tag {
+            background: #35265D !important;
+            border: 1px solid #8B5CF6 !important;
+            color: #C4B5FD !important;
+        }
+        
+        .hero h2 {
+            color: #FFFFFF !important;
+        }
+        
+        .hero h2 span {
+            color: var(--blue) !important;
+        }
+        
+        .hero p {
+            color: #D1D5DB !important;
+        }
+        /* SUMMARY CARDS */
+        
+        .card {
+            background: var(--bg-card) !important;
+            border-radius: 16px !important;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px #0005;
+        }
+        
+        .card.red {
+            background: linear-gradient(135deg, #382433, #1F2937) !important;
+            border: 1px solid #A84D6C !important;
+            box-shadow: 0 5px 18px #FB718522 !important;
+        }
+        
+        .card.blue {
+            background: linear-gradient(135deg, #1E3852, #1F2937) !important;
+            border: 1px solid #398DBA !important;
+            box-shadow: 0 5px 18px #38BDF822 !important;
+        }
+        
+        .card.green {
+            background: linear-gradient(135deg, #164238, #1F2937) !important;
+            border: 1px solid #299B78 !important;
+            box-shadow: 0 5px 18px #34D39922 !important;
+        }
+        
+        .card.orange {
+            background: linear-gradient(135deg, #493B25, #1F2937) !important;
+            border: 1px solid #B68B38 !important;
+            box-shadow: 0 5px 18px #FBBF2422 !important;
+        }
+        
+        .card-info p {
+            color: #D1D5DB !important;
+        }
+        
+        .red .card-info h2 {
+            color: var(--red) !important;
+        }
+        
+        .blue .card-info h2 {
+            color: var(--blue) !important;
+        }
+        
+        .green .card-info h2 {
+            color: var(--green) !important;
+        }
+        
+        .orange .card-info h2 {
+            color: var(--orange) !important;
+        }
+        /* PANELS */
+        
+        .panel,
+        .insight-card {
+            background: linear-gradient(145deg, #202B3C, #182233) !important;
+            border: 1px solid #39465B !important;
+            box-shadow: 0 6px 20px #0004 !important;
+            border-radius: 16px !important;
+        }
+        
+        .panel-title {
+            color: #F9FAFB !important;
+        }
+        
+        .panel p {
+            color: #D1D5DB !important;
+        }
+        /* ABOUT PANEL */
+        
+        .about-panel {
+            background: linear-gradient(110deg, #202B3C, #292743) !important;
+            border: 1px solid #6550A5 !important;
+        }
+        /* CHART BOXES */
+        
+        .chart-box {
+            background: #172234 !important;
+            border: 1px solid #39465B !important;
+            border-radius: 13px !important;
+        }
+        
+        .chart-box h3 {
+            color: #E5E7EB !important;
+        }
+        /* INSIGHTS */
+        
+        .insight-card {
+            background: linear-gradient(145deg, #252B46, #202B3C) !important;
+            border-color: #51417C !important;
+        }
+        
+        .insight-card:hover {
+            box-shadow: 0 8px 25px #8B5CF633 !important;
+        }
+        
+        .insight-card p {
+            color: #CBD5E1 !important;
+        }
+        
+        .insight-card h2 {
+            color: var(--blue) !important;
+        }
+        
+        .insight-card small {
+            color: var(--text-muted) !important;
+        }
+        /* DATA RECORD FILTERS */
+        
+        .record-filters input,
+        .record-filters select {
+            background: #172234 !important;
+            color: #F9FAFB !important;
+            border: 1px solid #475569 !important;
+        }
+        
+        .record-filters input:focus,
+        .record-filters select:focus {
+            border-color: var(--purple) !important;
+            box-shadow: 0 0 0 3px #8B5CF633;
+        }
+        
+        .record-filters button,
+        .pagination button,
+        .view-more {
+            background: linear-gradient(100deg, #7045D8, #4F46E5) !important;
+            color: white !important;
+            border: 1px solid #8B5CF6 !important;
+        }
+        
+        .record-filters button:hover,
+        .pagination button:hover,
+        .view-more:hover {
+            background: linear-gradient(100deg, #8B5CF6, #6366F1) !important;
+        }
+        /* RECORD COUNT */
+        
+        .record-count {
+            color: var(--blue) !important;
+        }
+        /* TABLE */
+        
+        .table-container {
+            border: 1px solid #39465B !important;
+        }
+        
+        .records-table {
+            background: #172234 !important;
+        }
+        
+        .records-table th {
+            background: #30304D !important;
+            color: #C4B5FD !important;
+        }
+        
+        .records-table td {
+            color: #D1D5DB !important;
+            border-bottom: 1px solid #374151 !important;
+        }
+        
+        .records-table tr:hover {
+            background: #29364A !important;
+        }
+        /* SEVERITY LABELS */
+        
+        .severity-low {
+            background: #173D5A !important;
+            color: #7DD3FC !important;
+        }
+        
+        .severity-medium {
+            background: #514022 !important;
+            color: #FCD34D !important;
+        }
+        
+        .severity-high {
+            background: #164536 !important;
+            color: #6EE7B7 !important;
+        }
+        
+        .severity-critical {
+            background: #542536 !important;
+            color: #FDA4AF !important;
+        }
+        /* PAGINATION */
+        
+        .pagination span {
+            color: #D1D5DB !important;
+        }
+        /* DRIVE SAFELY BANNER */
+        
+        .drive-banner {
+            background: radial-gradient(circle at 80% 50%, #51417C, transparent 45%), linear-gradient(120deg, #202B3C, #292743) !important;
+            border: 1px solid #6550A5 !important;
+        }
+        
+        .drive-text {
+            color: #F9FAFB !important;
+            text-shadow: 0 0 15px #8B5CF6 !important;
+        }
+        
+        .drive-text span {
+            color: var(--orange) !important;
+        }
+        /* FOOTER */
+        
+        footer {
+            color: #9CA3AF !important;
+            border-top: 1px solid #293548;
+        }
+        /* SMOOTH TRANSITIONS */
+        
+        .panel,
+        .card,
+        .insight-card,
+        .chart-box {
+            transition: all 0.3s ease;
+        }
+        /* RESPONSIVE SAFETY */
+        
+        @media(max-width: 750px) {
+            .sidebar {
+                background: var(--bg-sidebar) !important;
+            }
+            .main {
+                background: var(--bg-main) !important;
+            }
+        }
+        /* =========================================
+           ROADSAFE FINAL LAYOUT FIXES
+        ========================================= */
+        /* Keep the five additional charts compact */
+        
+        .extra-analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+        
+        .extra-analysis-grid>.panel {
+            min-width: 0;
+            padding: 14px;
+            margin: 0;
+        }
+        
+        .extra-analysis-grid .chart-box {
+            padding: 10px;
+        }
+        
+        .extra-analysis-grid .chart-box {
+            overflow: hidden;
+            background: #172234 !important;
+        }
+        
+        .extra-analysis-grid .chart-box {
+            overflow: hidden;
+            background: #172234 !important;
+        }
+        
+        .extra-analysis-grid .chart-box img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            object-position: center;
+            transform: none;
+            border-radius: 8px;
+            background: #07182f;
+        }
+        /* Four project team cards */
+        
+        .team-section {
+            margin-top: 22px;
+            padding: 22px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .team-card {
+            min-width: 0;
+            padding: 20px 14px;
+            text-align: center;
+            background: #172234;
+            border: 1px solid #475569;
+            border-radius: 14px;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-4px);
+            border-color: #8b5cf6;
+        }
+        
+        .team-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .team-card h3 {
+            color: #f9fafb;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        
+        .team-card .prn {
+            color: #38bdf8;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .team-card .role {
+            color: #a78bfa;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .team-card p {
+            color: #d1d5db;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 1100px) {
+            .extra-analysis-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .extra-analysis-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .extra-analysis-grid .chart-box img {
+                height: 220px;
+            }
+        }
+        /* =================================
+   SIDEBAR SCROLL FIX
+================================= */
+        
+        .sidebar {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 100vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding: 22px 12px 25px !important;
+            z-index: 1000;
+        }
+        /* Sidebar scrollbar */
+        
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 10px;
+        }
+        /* Logo spacing */
+        
+        .sidebar .logo {
+            margin-bottom: 35px;
+        }
+        /* Navigation buttons */
+        
+        .sidebar a {
+            display: flex !important;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 9px;
+        }
+        /* Bottom text should not cover buttons */
+        
+        .sidebar-bottom {
+            position: static !important;
+            margin: 25px 5px 5px;
+            padding-bottom: 10px;
+        }
+        /* Keep main content beside sidebar */
+        
+        .main {
+            margin-left: 200px !important;
+        }
+        /* Mobile layout */
+        
+        @media(max-width: 750px) {
+            .sidebar {
+                position: relative !important;
+                width: 100%;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            .sidebar-bottom {
+                display: none;
+            }
+            .main {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =================================
+     SIDEBAR
+================================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">🛣️</div>
+
+            <h2>Road<span>Safe</span></h2>
+
+            <p>Analytics</p>
+
+        </div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <a href="#dashboard" class="active">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a href="#insights">
+            <span>💡</span> Accident Insights
+        </a>
+
+        <a href="#accidents">
+            <span>📊</span> Accident Analysis
+        </a>
+
+        <a href="#severity">
+            <span>⚠️</span> Severity Analysis
+        </a>
+
+        <a href="#weather">
+            <span>🌤️</span> Weather Analysis
+        </a>
+
+        <a href="#roads">
+            <span>🛣️</span> Road Analysis
+        </a>
+
+        <a href="#cities">
+            <span>🏙️</span> City Analysis
+        </a>
+
+        <a href="#extended-analysis">
+            <span>📈</span> More Analysis
+        </a>
+
+        <a href="#team">
+            <span>👥</span> Our Team
+        </a>
+
+        <a href="#records">
+            <span>▤</span> Data Records
+        </a>
+
+
+
+
+        <div class="sidebar-bottom">
+            Safer Roads...<br> A Better Tomorrow...
+        </div>
+
+
+    </aside>
+
+
+    <!-- =================================
+     MAIN DASHBOARD
+================================= -->
+
+    <main class="main" id="dashboard">
+
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Road Accident <span>Dashboard</span>
+                </h1>
+
+                <p>
+                    Multi-City Road Accident Data Analysis
+                </p>
+
+            </div>
+
+            <div class="status">
+                ● Dashboard Online
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ROADSAFE ANALYTICS
+                </div>
+
+                <h2>
+                    Analyze. Visualize.<br>
+                    <span>Prevent Accidents.</span>
+                </h2>
+
+                <p>
+                    Explore road accident patterns across multiple cities. Analyze severity, weather conditions, vehicles and accident trends through data visualization.
+                </p>
+
+            </div>
+
+            <!-- Decorative city and road illustration -->
+
+            <div class="hero-scene">
+
+                <svg viewBox="0 0 700 300" preserveAspectRatio="xMidYMid slice">
+
+                <defs>
+
+                    <linearGradient id="roadGradient"
+                        x1="0" y1="0" x2="0" y2="1">
+
+                        <stop offset="0%" stop-color="#456b88"/>
+                        <stop offset="100%" stop-color="#071323"/>
+
+                    </linearGradient>
+
+                    <linearGradient id="carGradient"
+                        x1="0" y1="0" x2="1" y2="1">
+
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#75b7e2"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <!-- City buildings -->
+
+                <g fill="#153c60">
+
+                    <rect x="330" y="35" width="65" height="125"/>
+                    <rect x="405" y="5" width="70" height="155"/>
+                    <rect x="485" y="40" width="60" height="120"/>
+                    <rect x="555" y="10" width="65" height="150"/>
+                    <rect x="630" y="30" width="70" height="130"/>
+
+                </g>
+
+                <!-- Building lights -->
+
+                <g fill="#48c8ff">
+
+                    <rect x="345" y="50" width="9" height="12"/>
+                    <rect x="370" y="50" width="9" height="12"/>
+
+                    <rect x="420" y="25" width="9" height="12"/>
+                    <rect x="450" y="25" width="9" height="12"/>
+
+                    <rect x="500" y="55" width="9" height="12"/>
+                    <rect x="575" y="30" width="9" height="12"/>
+                    <rect x="600" y="30" width="9" height="12"/>
+
+                </g>
+
+                <!-- Road -->
+
+                <path d="M210 300 L390 155 L700 155 L700 300 Z"
+                      fill="url(#roadGradient)"/>
+
+                <path d="M420 300 L480 155"
+                      stroke="white"
+                      stroke-width="4"
+                      stroke-dasharray="22 20"
+                      opacity=".8"/>
+
+                <!-- Emergency light glow -->
+
+                <circle cx="530" cy="180" r="75"
+                        fill="#ff315a"
+                        opacity=".08"/>
+
+                <!-- Vehicle -->
+
+                <g transform="translate(535 210)">
+
+                    <path d="M-65 38 L-48 0 Q-43 -13 -25 -13
+                             L25 -13 Q42 -10 48 5
+                             L65 38 L65 70 L-65 70 Z"
+                          fill="url(#carGradient)"
+                          stroke="white"
+                          stroke-width="2"/>
+
+                    <path d="M-39 5 L-25 -8 L25 -8 L42 5 Z"
+                          fill="#142f4c"/>
+
+                    <rect x="-65" y="38" width="13" height="19"
+                          rx="3" fill="#ff4965"/>
+
+                    <rect x="52" y="38" width="13" height="19"
+                          rx="3" fill="#ff4965"/>
+
+                    <circle cx="-40" cy="70" r="12"
+                            fill="#020b18"/>
+
+                    <circle cx="40" cy="70" r="12"
+                            fill="#020b18"/>
+
+                </g>
+
+                <!-- Warning sign -->
+
+                <g transform="translate(390 190)">
+
+                    <path d="M0 -30 L30 25 L-30 25 Z"
+                          fill="#ffcc38"
+                          stroke="#ff4b42"
+                          stroke-width="5"/>
+
+                    <text x="0" y="14"
+                          text-anchor="middle"
+                          font-size="35"
+                          font-weight="bold"
+                          fill="#101c31">!</text>
+
+                </g>
+
+            </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="cards">
+
+            <div class="card red">
+
+                <div class="card-icon">🚗</div>
+
+                <div class="card-info">
+
+                    <p>Total Accidents</p>
+
+                    <h2 id="totalAccidents">Loading...</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="card blue">
+
+                <div class="card-icon">🏙️</div>
+
+                <div class="card-info">
+
+                    <p>Total Cities</p>
+
+                    <h2 id="totalCities">Loading...</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="card green">
+
+                <div class="card-icon">🗄️</div>
+
+                <div class="card-info">
+
+                    <p>Dataset Columns</p>
+
+                    <h2 id="totalColumns">Loading...</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="card orange">
+
+                <div class="card-icon">📅</div>
+
+                <div class="card-info">
+
+                    <p>Years Covered</p>
+
+                    <h2 id="totalYears">Loading...</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+     ACCIDENT INSIGHTS SECTION
+================================= -->
+
+        <section class="panel insights-section" id="insights">
+
+            <div class="panel-title">
+                <span>💡</span> Accident Insights
+            </div>
+
+            <p>
+                Important findings from 100,000 road accident records.
+            </p>
+
+            <div class="insights-grid">
+
+                <!-- Highest Accident City -->
+
+                <div class="insight-card">
+
+                    <div class="insight-icon">🏙️</div>
+
+                    <p>Highest Accident City</p>
+
+                    <h2 id="highestCity">Loading...</h2>
+
+                    <small id="cityAccidents">Loading...</small>
+
+                </div>
+
+
+                <!-- Common Weather -->
+
+                <div class="insight-card">
+
+                    <div class="insight-icon">🌤️</div>
+
+                    <p>Most Common Weather</p>
+
+                    <h2 id="commonWeather">Loading...</h2>
+
+                    <small id="weatherAccidents">Loading...</small>
+
+                </div>
+
+
+                <!-- Common Severity -->
+
+                <div class="insight-card">
+
+                    <div class="insight-icon">⚠️</div>
+
+                    <p>Most Common Severity</p>
+
+                    <h2 id="commonSeverity">Loading...</h2>
+
+                    <small id="severityCount">Loading...</small>
+
+                </div>
+
+
+                <!-- Total Injuries -->
+
+                <div class="insight-card">
+
+                    <div class="insight-icon">🚑</div>
+
+                    <p>Total Injuries</p>
+
+                    <h2 id="totalInjuries">Loading...</h2>
+
+                    <small>Recorded injury cases</small>
+
+                </div>
+
+
+                <!-- Total Hospitalized -->
+
+                <div class="insight-card">
+
+                    <div class="insight-icon">🏥</div>
+
+                    <p>Total Hospitalized</p>
+
+                    <h2 id="totalHospitalized">Loading...</h2>
+
+                    <small>Hospitalized cases</small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT + ACCIDENT ANALYSIS -->
+
+        <section class="dashboard-grid">
+
+            <!-- ABOUT -->
+
+            <div class="panel about-panel">
+
+                <div class="panel-title">
+                    <span>📊</span> About RoadSafe Analytics
+                </div>
+
+                <p>
+                    RoadSafe Analytics is a road accident data analysis project that studies accident patterns across multiple cities. It uses Python, Pandas, Matplotlib, Seaborn, Flask and SQLite to clean, analyze, visualize and present road accident information.
+                </p>
+
+            </div>
+
+
+            <!-- ACCIDENT ANALYSIS -->
+
+            <div class="panel" id="accidents">
+
+                <div class="panel-title">
+
+                    <span>📈</span> Accident Analysis
+
+                    <a href="#accidents" class="view-more">View More →</a>
+
+                </div>
+
+                <div class="chart-row">
+
+                    <div class="chart-box">
+
+                        <h3>Year-Wise Accident Analysis</h3>
+
+                        <img src="{{ url_for('static', filename='charts/year_accidents.png') }}" alt="Year-wise accident analysis">
+
+                    </div>
+
+
+                    <div class="chart-box">
+
+                        <h3>Hourly Accident Analysis</h3>
+
+                        <img src="{{ url_for('static', filename='charts/hourly_accidents.png') }}" alt="Hourly accident analysis">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- THREE CHARTS -->
+
+        <section class="three-grid">
+
+
+            <!-- SEVERITY -->
+
+            <div class="panel" id="severity">
+
+                <div class="panel-title">
+
+                    <span>⚠️</span> Severity Analysis
+
+                </div>
+
+                <div class="chart-box">
+
+                    <h3>Accident Severity Distribution</h3>
+
+                    <img src="{{ url_for('static', filename='charts/severity_distribution.png') }}" alt="Severity distribution">
+
+                </div>
+
+            </div>
+
+
+            <!-- WEATHER -->
+
+            <div class="panel" id="weather">
+
+                <div class="panel-title">
+
+                    <span>☁️</span> Weather Analysis
+
+                </div>
+
+                <div class="chart-box">
+
+                    <h3>Weather-Wise Accident Analysis</h3>
+
+                    <img src="{{ url_for('static', filename='charts/weather_accidents.png') }}" alt="Weather analysis">
+
+                </div>
+
+            </div>
+
+
+            <!-- VEHICLE -->
+
+            <div class="panel" id="roads">
+
+                <div class="panel-title">
+
+                    <span>🛣️</span> Road & Vehicle Analysis
+
+                </div>
+
+                <div class="chart-box">
+
+                    <h3>Accidents by Vehicle Type</h3>
+
+                    <img src="{{ url_for('static', filename='charts/vehicle_accidents.png') }}" alt="Vehicle analysis">
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+        <!-- =================================
+     EXTENDED ACCIDENT ANALYSIS
+================================= -->
+
+        <section class="panel extra-analysis" id="extended-analysis">
+
+            <div class="panel-title">
+                <span>📈</span> Extended Accident Analysis
+            </div>
+
+            <p>
+                Additional analysis of road conditions, driver age, collision types and accident distribution by weekday.
+            </p>
+
+            <div class="extra-analysis-grid">
+
+                <!-- ROAD TYPE -->
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        🛣️ Road Type Analysis
+                    </div>
+
+                    <div class="chart-box">
+
+                        <h3>Accidents by Road Type</h3>
+
+                        <img src="{{ url_for('static', filename='charts/road_type_accidents.png') }}" alt="Road type accident analysis">
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROAD SURFACE -->
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        🌧️ Road Surface Analysis
+                    </div>
+
+                    <div class="chart-box">
+
+                        <h3>Accidents by Road Surface</h3>
+
+                        <img src="{{ url_for('static', filename='charts/road_surface_accidents.png') }}" alt="Road surface accident analysis">
+
+                    </div>
+
+                </div>
+
+
+                <!-- DRIVER AGE -->
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        👤 Driver Age Analysis
+                    </div>
+
+                    <div class="chart-box">
+
+                        <h3>Accidents by Driver Age Group</h3>
+
+                        <img src="{{ url_for('static', filename='charts/driver_age_accidents.png') }}" alt="Driver age accident analysis">
+
+                    </div>
+
+                </div>
+
+
+                <!-- COLLISION TYPE -->
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        💥 Collision Analysis
+                    </div>
+
+                    <div class="chart-box">
+
+                        <h3>Accidents by Collision Type</h3>
+
+                        <img src="{{ url_for('static', filename='charts/collision_type_accidents.png') }}" alt="Collision type accident analysis">
+
+                    </div>
+
+                </div>
+
+
+                <!-- DAY WISE -->
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        📅 Day-Wise Analysis
+                    </div>
+
+                    <div class="chart-box">
+
+                        <h3>Accidents by Day of the Week</h3>
+
+                        <img src="{{ url_for('static', filename='charts/daywise_accidents.png') }}" alt="Day wise accident analysis">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CITY + DRIVE SAFE -->
+
+        <section class="bottom-grid">
+
+
+            <!-- CITY ANALYSIS -->
+
+            <div class="panel" id="cities">
+
+                <div class="panel-title">
+
+                    <span>🏙️</span> City Analysis
+
+                    <a href="#cities" class="view-more">View More →</a>
+
+                </div>
+
+                <div class="chart-box">
+
+                    <h3>City-Wise Accident Comparison</h3>
+
+                    <img src="{{ url_for('static', filename='charts/city_accidents.png') }}" alt="City-wise accident comparison">
+
+                </div>
+
+            </div>
+
+
+            <!-- DRIVE SAFE BANNER -->
+
+            <div class="drive-banner">
+
+                <div class="drive-text">
+
+                    Drive Safe...
+
+                    <span>Save Lives...</span>
+
+                </div>
+
+                <div class="drive-icon">
+                    🛡️🚘
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+     DATA RECORDS SECTION
+================================= -->
+
+        <section class="panel" id="records">
+
+            <div class="panel-title">
+                <span>🗄️</span> Accident Data Records
+            </div>
+
+            <p>Search and explore accident records stored in the database.</p>
+
+            <br>
+
+            <!-- FILTERS -->
+
+            <div class="record-filters">
+
+                <input type="text" id="recordSearch" placeholder="Search Accident ID, City, Road...">
+
+                <select id="cityFilter">
+            <option value="">All Cities</option>
+        </select>
+
+                <select id="severityFilter">
+            <option value="">All Severity</option>
+        </select>
+
+                <select id="perPage">
+            <option value="10">10 Records</option>
+            <option value="25">25 Records</option>
+            <option value="50">50 Records</option>
+            <option value="100">100 Records</option>
+        </select>
+
+                <button onclick="loadRecords(1)">
+            Search
+        </button>
+
+                <button onclick="resetFilters()">
+            Reset
+        </button>
+
+            </div>
+
+            <!-- RECORD COUNT -->
+
+            <div id="recordCount" class="record-count">
+                Loading records...
+            </div>
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+                <table class="records-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Accident ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>City</th>
+                            <th>Road Name</th>
+                            <th>Weather</th>
+                            <th>Severity</th>
+                            <th>Vehicles</th>
+                            <th>Injuries</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recordsTable">
+
+                        <tr>
+                            <td colspan="9">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+
+            <div class="pagination">
+
+                <button id="prevPage" onclick="changePage(-1)">
+            ← Previous
+        </button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button id="nextPage" onclick="changePage(1)">
+            Next →
+        </button>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+     OUR PROJECT TEAM
+================================= -->
+
+        <section class="panel team-section" id="team">
+
+            <div class="panel-title">
+                <span>👥</span> Meet Our Project Team
+            </div>
+
+            <p>
+                Four members working together to develop RoadSafe Analytics.
+            </p>
+
+            <div class="team-grid">
+
+                <!-- TEAM LEADER -->
+
+                <div class="team-card">
+
+                    <div class="team-icon">👨‍💻</div>
+
+                    <h3>J. Nageswara Rao</h3>
+
+                    <div class="prn">PRN: 250200037</div>
+
+                    <div class="role">TEAM LEADER</div>
+
+                    <p>
+                        Project coordination, Flask backend, dashboard development and integration.
+                    </p>
+
+                </div>
+
+
+                <!-- DATA PREPROCESSING -->
+
+                <div class="team-card">
+
+                    <div class="team-icon">🧹</div>
+
+                    <h3>K. Mahesh</h3>
+
+                    <div class="prn">PRN: 250200391</div>
+
+                    <div class="role">DATA PREPROCESSING</div>
+
+                    <p>
+                        Dataset inspection, data cleaning, missing values and validation.
+                    </p>
+
+                </div>
+
+
+                <!-- DATA VISUALIZATION -->
+
+                <div class="team-card">
+
+                    <div class="team-icon">📊</div>
+
+                    <h3>B. Teja Naik</h3>
+
+                    <div class="prn">PRN: 250200211</div>
+
+                    <div class="role">DATA VISUALIZATION</div>
+
+                    <p>
+                        Data analysis, chart creation and graphical representation.
+                    </p>
+
+                </div>
+
+
+                <!-- DATABASE AND SQL -->
+
+                <div class="team-card">
+
+                    <div class="team-icon">🗄️</div>
+
+                    <h3>M. Hemanth Kumar</h3>
+
+                    <div class="prn">PRN: 250200208</div>
+
+                    <div class="role">DATABASE & SQL</div>
+
+                    <p>
+                        SQLite database creation, data storage and SQL queries.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            RoadSafe Analytics | FDE Mini Project | Sai University, Chennai
+            <br><br> Drive Safe. Save Lives.
+        </footer>
+
+    </main>
+
+
+    <!-- =================================
+     FLASK API CONNECTION
+================================= -->
+
+    <script>
+        fetch("/api/summary")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("API connection failed");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("totalAccidents").innerText =
+                Number(data.total_accidents).toLocaleString("en-IN");
+
+            document.getElementById("totalCities").innerText =
+                data.cities;
+
+            document.getElementById("totalColumns").innerText =
+                data.total_columns;
+
+            document.getElementById("totalYears").innerText =
+                data.years.length;
+
+        })
+
+        .catch(error => {
+
+            console.error("API Error:", error);
+
+            document.getElementById("totalAccidents").innerText = "Error";
+            document.getElementById("totalCities").innerText = "Error";
+            document.getElementById("totalColumns").innerText = "Error";
+            document.getElementById("totalYears").innerText = "Error";
+
+        });
+
+        // =================================
+        // ACCIDENT INSIGHTS API
+        // =================================
+
+        fetch("/api/insights")
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Insights API connection failed");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("highestCity").textContent =
+                data.highest_city ? data.highest_city : "-";
+
+            document.getElementById("cityAccidents").textContent =
+                Number(data.city_accidents).toLocaleString("en-IN") +
+                " accidents";
+
+            document.getElementById("commonWeather").textContent =
+                data.common_weather ? data.common_weather : "-";
+
+            document.getElementById("weatherAccidents").textContent =
+                Number(data.weather_accidents).toLocaleString("en-IN") +
+                " accidents";
+
+            document.getElementById("commonSeverity").textContent =
+                data.common_severity ? data.common_severity : "-";
+
+            document.getElementById("severityCount").textContent =
+                Number(data.severity_count).toLocaleString("en-IN") +
+                " accidents";
+
+            document.getElementById("totalInjuries").textContent =
+                Number(data.total_injuries).toLocaleString("en-IN");
+
+            document.getElementById("totalHospitalized").textContent =
+                Number(data.total_hospitalized).toLocaleString("en-IN");
+
+        })
+
+        .catch(error => {
+
+            console.error("Insights API Error:", error);
+
+            document.querySelectorAll(".insight-card h2").forEach(element => {
+                element.textContent = "Error";
+            });
+
+        });
+
+
+        // Sidebar active navigation
+
+        const navLinks = document.querySelectorAll(".sidebar a");
+
+        navLinks.forEach(link => {
+
+            link.addEventListener("click", function() {
+
+                navLinks.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+            });
+
+        });
+        // =================================
+        // DATA RECORDS FUNCTIONALITY
+        // =================================
+
+        let currentPage = 1;
+        let totalPages = 1;
+
+
+        // LOAD FILTER OPTIONS
+
+        function loadFilters() {
+
+            fetch("/api/filters")
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                const cityFilter = document.getElementById("cityFilter");
+
+                const severityFilter = document.getElementById("severityFilter");
+
+                data.cities.forEach(city => {
+
+                    const option = document.createElement("option");
+
+                    option.value = city;
+                    option.textContent = city;
+
+                    cityFilter.appendChild(option);
+
+                });
+
+                data.severity.forEach(severity => {
+
+                    const option = document.createElement("option");
+
+                    option.value = severity;
+                    option.textContent = severity;
+
+                    severityFilter.appendChild(option);
+
+                });
+
+            })
+
+            .catch(error => console.error("Filter Error:", error));
+
+        }
+
+
+        // LOAD ACCIDENT RECORDS
+
+        function loadRecords(page = 1) {
+
+            currentPage = page;
+
+            const search = document.getElementById("recordSearch").value;
+
+            const city = document.getElementById("cityFilter").value;
+
+            const severity = document.getElementById("severityFilter").value;
+
+            const perPage = document.getElementById("perPage").value;
+
+            const params = new URLSearchParams({
+
+                search: search,
+                city: city,
+                severity: severity,
+                page: page,
+                per_page: perPage
+
+            });
+
+            document.getElementById("recordsTable").innerHTML =
+                `<tr><td colspan="9">Loading records...</td></tr>`;
+
+            fetch("/api/records?" + params.toString())
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                const table = document.getElementById("recordsTable");
+
+                table.innerHTML = "";
+
+                const records = data.records;
+
+                const pagination = data.pagination;
+
+                totalPages = pagination.total_pages;
+
+                document.getElementById("recordCount").textContent =
+                    "Total Matching Records: " +
+                    Number(pagination.total_records).toLocaleString("en-IN");
+
+                document.getElementById("pageInfo").textContent =
+                    "Page " + pagination.current_page +
+                    " of " + pagination.total_pages;
+
+                if (records.length === 0) {
+
+                    table.innerHTML =
+                        `<tr><td colspan="9">No records found.</td></tr>`;
+
+                }
+
+                records.forEach(record => {
+
+                    const row = document.createElement("tr");
+
+                    const values = [
+                        record.accident_id,
+                        record.date,
+                        record.time,
+                        record.city,
+                        record.road_name,
+                        record.weather_condition,
+                        record.severity,
+                        record.num_vehicles_involved,
+                        record.num_injuries
+                    ];
+
+                    values.forEach((value, index) => {
+
+                        const cell = document.createElement("td");
+
+                        if (index === 6) {
+
+                            const badge = document.createElement("span");
+
+                            badge.className = "severity-badge severity-" +
+                                String(value || "unknown").toLowerCase();
+
+                            badge.textContent = value ? value : "-";
+
+                            cell.appendChild(badge);
+
+                        } else {
+
+                            cell.textContent = value ? value : "-";
+
+                        }
+
+                        row.appendChild(cell);
+
+                    });
+
+                    table.appendChild(row);
+
+                });
+
+                document.getElementById("prevPage").disabled =
+                    pagination.current_page <= 1;
+
+                document.getElementById("nextPage").disabled =
+                    pagination.current_page >= pagination.total_pages;
+
+            })
+
+            .catch(error => {
+
+                console.error("Records Error:", error);
+
+                document.getElementById("recordsTable").innerHTML =
+                    `<tr><td colspan="9">Unable to load records.</td></tr>`;
+
+            });
+
+        }
+
+
+        // CHANGE PAGE
+
+        function changePage(direction) {
+
+            const newPage = currentPage + direction;
+
+            if (newPage >= 1 && newPage <= totalPages) {
+
+                loadRecords(newPage);
+
+            }
+
+        }
+
+
+        // RESET FILTERS
+
+        function resetFilters() {
+
+            document.getElementById("recordSearch").value = "";
+
+            document.getElementById("cityFilter").value = "";
+
+            document.getElementById("severityFilter").value = "";
+
+            document.getElementById("perPage").value = "10";
+
+            loadRecords(1);
+
+        }
+
+
+        // INITIALIZE RECORDS
+
+        loadFilters();
+
+        loadRecords(1);
+    </script>
+
+</body>
+
+</html>
